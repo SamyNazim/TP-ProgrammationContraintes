@@ -29,4 +29,45 @@ parent(X,Y):-
 parent(X,Y):-
     mere(X,Y).
 
+fils(X,Y):-
+    homme(X),
+    parent(Y,X).
+
+fille(X,Y):-
+    femme(X),
+    parent(Y,X).
+
+enfant(X,Y):-
+    parent(Y,X).
+
+grand_pere(X,Y):-
+    pere(X,Z).
+    parent(Z,Y).
+
+grand_mere(X,Y):-
+    mere(X,Z),
+    parent(Z,Y).
+
+
+frere(X,Y):-
+    X \= Y,
+    homme(X),
+    pere(Z,X),
+    pere(Z,Y),
+    mere(T,X),
+    mere(T,Y).
+
+soeur(X,Y):-
+    X \= Y,
+    femme(X)
+    pere(Z,X),
+    pere(Z,Y),
+    mere(T,X),
+    mere(T,Y).
+
+frere_ou_soeur(X,Y):-
+    frere(X,Y).
+frere_ou_soeur(X,Y):-
+    soeur(X,Y).
+
 
